@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al Amin Chowdhury — Portfolio</title>
+<meta name="description" content="Al Amin Chowdhury — CSE student and Python/Linux builder from Dhaka, aiming for software and AI engineering.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#161a2b;--muted:#5b627a;--accent:#4f46e5;--line:#e3e6f0;--chip:#eef0ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1020;--card:#161a2f;--text:#eceefb;--muted:#9aa1c0;--accent:#8b8cff;--line:#262b48;--chip:#1f2442}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:12px 20px;white-space:nowrap}
+nav a{color:var(--muted);font-size:14px}
+header{padding:64px 0 40px}
+.hi{color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:0 0 12px}
+.lead{color:var(--muted);font-size:18px;max-width:620px;margin:0 0 24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:10px;border:1px solid var(--accent);font-weight:600;font-size:15px}
+.btn.p{background:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;opacity:.88}
+section{padding:36px 0}
+h2{font-size:24px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--chip);color:var(--accent);border-radius:999px;padding:3px 11px;font-size:13px}
+.tl{border-left:2px solid var(--line);padding-left:18px;margin:0}
+.tl div{margin-bottom:18px;position:relative}
+.tl div::before{content:"";position:absolute;left:-25px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:14px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+/* ---------- animations ---------- */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+#glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:0;opacity:.18;background:radial-gradient(circle,var(--accent),transparent 65%);transition:opacity .3s}
+#dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:50;transition:width .2s,height .2s,margin .2s,opacity .2s}
+#dot.big{width:44px;height:44px;margin:-22px 0 0 -22px;opacity:.35}
+@media (hover:none){#dot,#glow{display:none}}
+h1 .g{background:linear-gradient(90deg,var(--accent),#ec4899,#22d3ee,var(--accent));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.type{font-size:20px;font-weight:600;margin:0 0 14px;min-height:32px}
+.type i{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card{transition:transform .15s ease-out,box-shadow .25s,border-color .25s;will-change:transform}
+.card:hover{border-color:var(--accent);box-shadow:0 14px 40px -14px var(--accent)}
+.btn{position:relative;overflow:hidden;transition:transform .15s ease-out}
+.chips li{transition:transform .2s,background .2s,color .2s}
+.chips li:hover{transform:translateY(-3px) scale(1.08);background:var(--accent);color:#fff}
+nav a{transition:color .2s}
+nav a:hover,nav a.on{color:var(--accent);text-decoration:none}
+.tl div{transition:transform .25s}
+.tl div:hover{transform:translateX(6px)}
+.ring{position:fixed;border-radius:50%;pointer-events:none;z-index:60;border:2px solid var(--accent);width:20px;height:20px;margin:-10px 0 0 -10px;animation:ring .7s ease-out forwards}
+@keyframes ring{to{transform:scale(7);opacity:0}}
+.spark{position:fixed;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;z-index:60}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s linear forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#bg,#glow,#dot{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div id="glow"></div><div id="dot"></div>
+<nav><div class="wrap"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#learning">Education</a><a href="#contact">Contact</a></div></nav>
+
+<main class="wrap">
+<header id="top">
+  <p class="hi">Hello, I’m</p>
+  <h1><span class="g">Al Amin Chowdhury</span></h1>
+  <p class="type">I build <span id="typed"></span><i></i></p>
+  <p class="lead">CSE student and self-driven builder from Dhaka. I ship small, useful Python and web projects, run Linux daily, and I’m working toward a career in software and AI engineering.</p>
+  <div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+</header>
+
+<section class="rv" id="about">
+  <h2>About</h2>
+  <p>I’m a Diploma-in-CSE graduate, now doing a BSc in CSE at Canadian University of Bangladesh while working full time. I learn by building: every project below started as a real problem in my own daily routine, and I kept improving it until it worked well enough to use every day.</p>
+  <p>I’ve used Linux (Kubuntu) for years, so the terminal, Git and shell scripting feel natural to me. Right now I’m going through CS50, strengthening Python, and moving step by step toward machine learning.</p>
+</section>
+
+<section class="rv" id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card"><h3>Programming</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>C (CS50)</li></ul></div>
+    <div class="card"><h3>Tools &amp; Platform</h3><ul class="chips"><li>Linux (Kubuntu)</li><li>Git &amp; GitHub</li><li>GitHub Pages</li><li>Google Apps Script</li><li>PWA</li></ul></div>
+    <div class="card"><h3>Learning now</h3><ul class="chips"><li>CS50</li><li>Python for AI/ML</li><li>Data structures</li></ul></div>
+  </div>
+</section>
+
+<section class="rv" id="projects">
+  <h2>Projects</h2>
+  <div class="grid" id="projectGrid"></div>
+</section>
+
+<section class="rv" id="learning">
+  <h2>Education &amp; Experience</h2>
+  <div class="tl">
+    <div><b>BSc in Computer Science &amp; Engineering</b><span>Canadian University of Bangladesh · Ongoing</span></div>
+    <div><b>Diploma in Computer Science &amp; Engineering</b><span>Completed</span></div>
+    <div><b>Harvard CS50</b><span>In progress · self-paced</span></div>
+    <div><b>Executive, Sales</b><span>Betopia Group · customer communication, targets, reporting</span></div>
+  </div>
+</section>
+
+<section class="rv" id="contact">
+  <h2>Contact</h2>
+  <p>Open to junior developer, IT support and tech-adjacent roles.</p>
+  <div class="btns">
+    <a class="btn p" href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="mailto:YOUR_EMAIL@example.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/YOUR_LINKEDIN/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Al Amin Chowdhury · Dhaka, Bangladesh</div></footer>
+
+<script>
+// Edit this list to add/remove projects.
+var projects = [
+  {name:"Habit Tracker", desc:"Daily habit tracking web app with automatic Google Drive backup through Apps Script.", tags:["JavaScript","Apps Script","GitHub Pages"], url:"https://alaminchowdhury1122.github.io/My_Pages/"},
+  {name:"Pomodoro Timer", desc:"Installable PWA focus timer with a custom tomato logo, works offline on desktop and phone.", tags:["PWA","JavaScript","CSS"], url:"https://alaminchowdhury1122.github.io/Pomodoro/"},
+  {name:"Union Data Tracker", desc:"Monthly contribution tracker for a community youth organisation, with Google Sheet backup.", tags:["PWA","Google Sheets","JavaScript"], url:"https://alaminchowdhury1122.github.io/My_Pages/"},
+  {name:"Football Match Reminder", desc:"Python tool on Kubuntu that reminds me of upcoming matches for the leagues I follow.", tags:["Python","Linux","Automation"], url:"https://github.com/alaminchowdhury1122"},
+  {name:"My Pages Hub", desc:"One page that lists all my GitHub Pages sites in a sidebar with live preview, home screen and wallpaper picker.", tags:["JavaScript","UI","GitHub Pages"], url:"https://alaminchowdhury1122.github.io/My_Pages/"}
+];
+var grid = document.getElementById("projectGrid");
+projects.forEach(function(p){
+  var c = document.createElement("div");
+  c.className = "card";
+  var h = document.createElement("h3"); h.textContent = p.name;
+  var d = document.createElement("p"); d.textContent = p.desc;
+  var ul = document.createElement("ul"); ul.className = "chips";
+  p.tags.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  var a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "View project →";
+  a.style.display = "inline-block"; a.style.marginTop = "12px";
+  c.append(h, d, ul, a);
+  grid.appendChild(c);
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// ---------- animations ----------
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var accent = function(){ return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#4f46e5"; };
+
+// typing effect
+(function(){
+  var words = ["Python tools.","web apps & PWAs.","Linux automations.","things for AI/ML."];
+  var el = document.getElementById("typed"), w = 0, i = 0, del = false;
+  if (reduce) { el.textContent = words[0]; return; }
+  (function tick(){
+    var cur = words[w];
+    el.textContent = cur.slice(0, i);
+    if (!del && i === cur.length) { del = true; return setTimeout(tick, 1400); }
+    if (del && i === 0) { del = false; w = (w + 1) % words.length; }
+    i += del ? -1 : 1;
+    setTimeout(tick, del ? 35 : 80);
+  })();
+})();
+
+// scroll reveal + staggered cards
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, {threshold:.12});
+document.querySelectorAll(".rv").forEach(function(n){ io.observe(n); });
+document.querySelectorAll(".card").forEach(function(c,k){ c.classList.add("rv"); c.style.transitionDelay = (k % 4) * 90 + "ms"; io.observe(c); });
+
+// nav highlight
+var links = document.querySelectorAll("nav a");
+var so = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting) links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); }); });
+}, {rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section").forEach(function(s){ so.observe(s); });
+
+if (!reduce) {
+  // particle network that reacts to the mouse
+  var cv = document.getElementById("bg"), cx = cv.getContext("2d"), W, H, pts = [], mx = -999, my = -999;
+  function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; var n = Math.min(90, Math.floor(W * H / 16000)); pts = []; for (var i = 0; i < n; i++) pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.5, vy:(Math.random()-.5)*.5}); }
+  size(); addEventListener("resize", size);
+  (function draw(){
+    cx.clearRect(0,0,W,H); var col = accent();
+    pts.forEach(function(p,i){
+      var dx = p.x - mx, dy = p.y - my, d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 140 && d > 0) { p.x += dx / d * 1.6; p.y += dy / d * 1.6; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      cx.globalAlpha = .55; cx.fillStyle = col; cx.beginPath(); cx.arc(p.x, p.y, 2, 0, 6.283); cx.fill();
+      for (var j = i + 1; j < pts.length; j++) {
+        var q = pts[j], a = p.x - q.x, b = p.y - q.y, dd = Math.sqrt(a*a + b*b);
+        if (dd < 120) { cx.globalAlpha = (1 - dd / 120) * .3; cx.strokeStyle = col; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke(); }
+      }
+      if (d < 160) { cx.globalAlpha = (1 - d / 160) * .6; cx.strokeStyle = col; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(mx, my); cx.stroke(); }
+    });
+    requestAnimationFrame(draw);
+  })();
+
+  // cursor glow + dot (smooth follow)
+  var glow = document.getElementById("glow"), dot = document.getElementById("dot"), gx = 0, gy = 0;
+  addEventListener("mousemove", function(e){ mx = e.clientX; my = e.clientY; dot.style.transform = "translate(" + mx + "px," + my + "px)"; });
+  (function follow(){ gx += (mx - gx) * .08; gy += (my - gy) * .08; glow.style.transform = "translate(" + gx + "px," + gy + "px)"; requestAnimationFrame(follow); })();
+  document.addEventListener("mouseover", function(e){ dot.classList.toggle("big", !!e.target.closest("a,.btn,.card,.chips li")); });
+
+  // 3D tilt on cards
+  document.addEventListener("mousemove", function(e){
+    var c = e.target.closest && e.target.closest(".card"); if (!c) return;
+    var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = "perspective(700px) rotateX(" + (-y * 10) + "deg) rotateY(" + (x * 10) + "deg) translateY(-4px)";
+  });
+  document.addEventListener("mouseout", function(e){ var c = e.target.closest && e.target.closest(".card"); if (c) c.style.transform = ""; });
+
+  // magnetic buttons
+  document.querySelectorAll(".btn").forEach(function(b){
+    b.addEventListener("mousemove", function(e){ var r = b.getBoundingClientRect(); b.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * .25 + "px," + (e.clientY - r.top - r.height / 2) * .35 + "px)"; });
+    b.addEventListener("mouseleave", function(){ b.style.transform = ""; });
+  });
+
+  // click: ring + spark burst (+ ripple on buttons)
+  document.addEventListener("click", function(e){
+    var col = accent(), ring = document.createElement("div");
+    ring.className = "ring"; ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px"; document.body.appendChild(ring);
+    setTimeout(function(){ ring.remove(); }, 700);
+    var colors = [col, "#ec4899", "#22d3ee", "#facc15"];
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement("div"), ang = Math.PI * 2 * i / 14, dist = 50 + Math.random() * 60;
+      s.className = "spark"; s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px"; s.style.background = colors[i % 4];
+      document.body.appendChild(s);
+      s.animate([{transform:"translate(0,0) scale(1)", opacity:1}, {transform:"translate(" + Math.cos(ang) * dist + "px," + Math.sin(ang) * dist + "px) scale(0)", opacity:0}], {duration:600 + Math.random() * 300, easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish = (function(n){ return function(){ n.remove(); }; })(s);
+    }
+    var b = e.target.closest(".btn");
+    if (b) { var r = b.getBoundingClientRect(), sz = Math.max(r.width, r.height), rp = document.createElement("span"); rp.className = "rip"; rp.style.cssText = "width:" + sz + "px;height:" + sz + "px;left:" + (e.clientX - r.left - sz / 2) + "px;top:" + (e.clientY - r.top - sz / 2) + "px"; b.appendChild(rp); setTimeout(function(){ rp.remove(); }, 600); }
+  });
+}
+
+</script>
+</body>
+</html>
