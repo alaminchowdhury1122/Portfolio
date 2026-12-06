@@ -3,245 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Al Amin Chowdhury — Portfolio</title>
-<meta name="description" content="Al Amin Chowdhury — CSE student and Python/Linux builder from Dhaka, aiming for software and AI engineering.">
+<meta name="color-scheme" content="dark">
+<title>Al Amin Chowdhury — Portfolio Theme Preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#161a2b;--muted:#5b627a;--accent:#4f46e5;--line:#e3e6f0;--chip:#eef0ff}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1020;--card:#161a2f;--text:#eceefb;--muted:#9aa1c0;--accent:#8b8cff;--line:#262b48;--chip:#1f2442}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:12px 20px;white-space:nowrap}
-nav a{color:var(--muted);font-size:14px}
-header{padding:64px 0 40px}
-.hi{color:var(--accent);font-weight:600;margin:0 0 6px}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:0 0 12px}
-.lead{color:var(--muted);font-size:18px;max-width:620px;margin:0 0 24px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:10px 18px;border-radius:10px;border:1px solid var(--accent);font-weight:600;font-size:15px}
-.btn.p{background:var(--accent);color:#fff}
-.btn:hover{text-decoration:none;opacity:.88}
-section{padding:36px 0}
-h2{font-size:24px;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h3{margin:0 0 6px;font-size:18px}
-.card p{margin:0 0 12px;color:var(--muted);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.chips li{background:var(--chip);color:var(--accent);border-radius:999px;padding:3px 11px;font-size:13px}
-.tl{border-left:2px solid var(--line);padding-left:18px;margin:0}
-.tl div{margin-bottom:18px;position:relative}
-.tl div::before{content:"";position:absolute;left:-25px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.tl b{display:block}
-.tl span{color:var(--muted);font-size:14px}
-footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-/* ---------- animations ---------- */
+:root{--bg:#000;--card:#07060a;--text:#f4f2fa;--muted:#a39fb8;--or:#ff5a1f;--pu:#6a1fd8;--grad:linear-gradient(90deg,var(--or),var(--pu));--edge:linear-gradient(135deg,rgba(255,90,31,.7),rgba(106,31,216,.7) 60%,rgba(106,31,216,.15));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#000}}
+:root[data-theme="dark"]{--bg:#000}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px;height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main,footer{position:relative;z-index:1}
-#glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:0;opacity:.18;background:radial-gradient(circle,var(--accent),transparent 65%);transition:opacity .3s}
-#dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:50;transition:width .2s,height .2s,margin .2s,opacity .2s}
-#dot.big{width:44px;height:44px;margin:-22px 0 0 -22px;opacity:.35}
-@media (hover:none){#dot,#glow{display:none}}
-h1 .g{background:linear-gradient(90deg,var(--accent),#ec4899,#22d3ee,var(--accent));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
-@keyframes flow{to{background-position:300% 0}}
-.type{font-size:20px;font-weight:600;margin:0 0 14px;min-height:32px}
-.type i{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-.card{transition:transform .15s ease-out,box-shadow .25s,border-color .25s;will-change:transform}
-.card:hover{border-color:var(--accent);box-shadow:0 14px 40px -14px var(--accent)}
-.btn{position:relative;overflow:hidden;transition:transform .15s ease-out}
-.chips li{transition:transform .2s,background .2s,color .2s}
-.chips li:hover{transform:translateY(-3px) scale(1.08);background:var(--accent);color:#fff}
-nav a{transition:color .2s}
-nav a:hover,nav a.on{color:var(--accent);text-decoration:none}
-.tl div{transition:transform .25s}
-.tl div:hover{transform:translateX(6px)}
-.ring{position:fixed;border-radius:50%;pointer-events:none;z-index:60;border:2px solid var(--accent);width:20px;height:20px;margin:-10px 0 0 -10px;animation:ring .7s ease-out forwards}
-@keyframes ring{to{transform:scale(7);opacity:0}}
-.spark{position:fixed;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;z-index:60}
-.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s linear forwards;pointer-events:none}
-@keyframes rip{to{transform:scale(4);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#bg,#glow,#dot{display:none}}
+main,footer,nav{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;padding:14px 0}
+nav .bar{display:flex;align-items:center;gap:20px;justify-content:space-between;background:rgba(14,12,20,.82);backdrop-filter:blur(10px);border:1px solid #2a2438;border-radius:999px;padding:10px 12px 10px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px}
+.logo i{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--or),var(--pu),var(--or));display:grid;place-items:center;font-style:normal;font-size:15px;color:#fff}
+.links{display:flex;gap:26px;font-weight:500}
+.links a{color:var(--muted);transition:color .2s}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:600;padding:11px 24px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer;transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid var(--or);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:600}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{padding:90px 0 60px}
+h1{font-size:clamp(40px,7vw,78px);max-width:860px}
+.type{font-size:clamp(19px,2.6vw,26px);margin:20px 0 10px;min-height:36px;font-weight:500}
+.type i{display:inline-block;width:2px;height:1em;background:var(--or);margin-left:4px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{color:var(--muted);max-width:600px;margin:0 0 30px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:54px 0}
+h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:12px}
+.sub{color:var(--muted);max-width:560px;margin:0 0 34px}
+.box{position:relative;border:1px solid transparent;border-radius:26px;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box;padding:26px;overflow:hidden}
+.box::before{content:"";position:absolute;top:-60px;left:50%;width:220px;height:120px;margin-left:-110px;background:radial-gradient(closest-side,rgba(106,31,216,.4),transparent);pointer-events:none}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.box h3{font-size:21px;margin-bottom:6px;position:relative}
+.box p{margin:0;color:var(--muted);font-size:15px;position:relative}
+.vis{height:190px;display:grid;place-items:center;position:relative}
+.num{font-size:36px;font-weight:600;line-height:1}
+.cap{color:var(--muted);font-size:14px;letter-spacing:.02em}
+.gauge{position:relative;width:230px;height:130px}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.gauge .num{position:absolute;left:0;right:0;bottom:6px;text-align:center}
+.orbit{position:absolute;width:210px;height:210px;border-radius:50%;border:2px dashed rgba(255,90,31,.35);animation:spin 18s linear infinite}
+.orbit::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--or);box-shadow:0 0 16px var(--or)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:relative;width:150px;height:150px;display:grid;place-items:center;text-align:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.wave{width:100%;height:150px}
+.wave path.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.proj{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;gap:20px}
+.tile{grid-row:span 2;border-radius:26px;min-height:360px;position:relative;overflow:hidden;background:#150404}
+.tile::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,#ff5a1f 0 6deg,#3b0a0a 6deg 12deg,#c8190c 12deg 18deg,#16030a 18deg 24deg);animation:spin 40s linear infinite;filter:saturate(1.3)}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 5%,rgba(0,0,0,.35) 40%,#000 95%)}
+.tile b{position:absolute;left:22px;bottom:22px;z-index:2;font-size:22px;font-weight:600}
+.card{display:flex;flex-direction:column;min-height:240px}
+.ico{width:46px;height:46px;border-radius:14px;border:1px solid #3a2f55;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(135deg,rgba(255,90,31,.2),rgba(106,31,216,.25));font-size:22px;position:relative}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 40px;position:relative}
+.tags span{font-size:13px;color:#d9d3ee;border:1px solid #33294d;border-radius:999px;padding:2px 11px}
+.go{position:absolute;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--or);display:grid;place-items:center;color:var(--or);font-size:18px;transition:background .2s,color .2s,transform .2s}
+.card:hover .go{background:var(--or);color:#fff;transform:rotate(45deg)}
+.wide{grid-column:1/-1;min-height:0}
+.tl{display:grid;gap:14px;max-width:700px}
+.tl .box{padding:20px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-radius:22px}
+.tl b{font-weight:600}.tl span{color:var(--muted);font-size:15px}
+.banner{background:linear-gradient(110deg,#6a1fd8,#a1126b 50%,#d2260e);padding:56px 0;text-align:center}
+.banner h2{margin-bottom:20px}
+footer{background:#000;padding-top:0}
+.cols{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:40px;padding:60px 0 40px;align-items:start}
+.cols h4{margin:0 0 14px;font-size:22px;font-weight:600}
+.cols a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26212f;color:#e7e3f4}
+.cols a:hover{color:var(--or)}
+.mid{text-align:center;color:var(--muted);font-size:15px}
+.mid .logo{justify-content:center;color:var(--text);margin-bottom:12px}
+.soc{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.soc a{border:1px solid var(--or);border-radius:999px;padding:8px 18px;font-size:14px;color:var(--text)}
+.copy{background:linear-gradient(90deg,transparent,#3a0f86,transparent);text-align:center;padding:18px;color:#dcd6f2;font-size:15px}
+@media (max-width:820px){.links{display:none}.proj{grid-template-columns:1fr 1fr}.tile{grid-column:1/-1;grid-row:auto;min-height:220px}.cols{grid-template-columns:1fr}}
+@media (max-width:560px){.proj{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wave path.ln{stroke-dashoffset:0}#bg{display:none}}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas><div id="glow"></div><div id="dot"></div>
-<nav><div class="wrap"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#learning">Education</a><a href="#contact">Contact</a></div></nav>
+<canvas id="bg"></canvas>
+<nav><div class="wrap"><div class="bar">
+  <a class="logo" href="#top"><i>A</i>Al Amin</a>
+  <div class="links"><a href="#about">About</a><a href="#progress">Progress</a><a href="#projects">Projects</a><a href="#journey">Education</a></div>
+  <a class="btn" href="#contact">Get in touch</a>
+</div></div></nav>
 
-<main class="wrap">
-<header id="top">
-  <p class="hi">Hello, I’m</p>
-  <h1><span class="g">Al Amin Chowdhury</span></h1>
+<main class="wrap" id="top">
+<header>
+  <h1>Hi, I’m <span class="g">Al Amin Chowdhury</span>. I build small tools that solve real problems.</h1>
   <p class="type">I build <span id="typed"></span><i></i></p>
-  <p class="lead">CSE student and self-driven builder from Dhaka. I ship small, useful Python and web projects, run Linux daily, and I’m working toward a career in software and AI engineering.</p>
-  <div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+  <p class="lead">CSE student from Dhaka, working full time and learning Python every day. I run Linux, ship web apps and PWAs, and I’m moving step by step toward AI and machine learning.</p>
+  <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></div>
 </header>
 
-<section class="rv" id="about">
-  <h2>About</h2>
-  <p>I’m a Diploma-in-CSE graduate, now doing a BSc in CSE at Canadian University of Bangladesh while working full time. I learn by building: every project below started as a real problem in my own daily routine, and I kept improving it until it worked well enough to use every day.</p>
-  <p>I’ve used Linux (Kubuntu) for years, so the terminal, Git and shell scripting feel natural to me. Right now I’m going through CS50, strengthening Python, and moving step by step toward machine learning.</p>
-</section>
-
-<section class="rv" id="skills">
-  <h2>Skills</h2>
-  <div class="grid">
-    <div class="card"><h3>Programming</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>C (CS50)</li></ul></div>
-    <div class="card"><h3>Tools &amp; Platform</h3><ul class="chips"><li>Linux (Kubuntu)</li><li>Git &amp; GitHub</li><li>GitHub Pages</li><li>Google Apps Script</li><li>PWA</li></ul></div>
-    <div class="card"><h3>Learning now</h3><ul class="chips"><li>CS50</li><li>Python for AI/ML</li><li>Data structures</li></ul></div>
+<section id="progress">
+  <h2>My learning, live</h2>
+  <p class="sub">I track my CS50 progress here. These numbers come from my own course timer.</p>
+  <div class="three">
+    <div class="box"><h3>CS50 videos watched</h3><p>9 h 35 min of 15 h 57 min</p>
+      <div class="vis"><div class="orbit"></div>
+        <div class="gauge"><svg viewBox="0 0 200 110"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#6a1fd8"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#25202f" stroke-width="14" stroke-linecap="round"/><path id="garc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" style="transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1)"/></svg><div class="num" id="gnum">0%</div></div>
+      </div></div>
+    <div class="box"><h3>Time left in the course</h3><p>The goal: finish the videos this month</p>
+      <div class="vis"><div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#25202f" stroke-width="12"/><circle id="rarc" cx="75" cy="75" r="64" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402" style="transition:stroke-dashoffset 2s .3s cubic-bezier(.2,.8,.2,1)"/></svg><div><div class="num">6h 22m</div><div class="cap">left to watch</div></div></div></div></div>
+    <div class="box"><h3>Days left this year</h3><p>About 15 minutes of video per day</p>
+      <div class="vis"><div style="text-align:center"><div class="num" style="font-size:64px" id="days">25</div><div class="cap">days until 31 December</div></div></div></div>
   </div>
+  <div class="box" style="margin-top:20px"><h3>Learning curve</h3><p>Python, Linux, web apps, and next: NumPy and pandas</p>
+    <svg class="wave" viewBox="0 0 600 150" preserveAspectRatio="none"><defs><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient><linearGradient id="wl" x1="0" x2="1"><stop offset="0" stop-color="#6a1fd8"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs>
+      <path d="M0 130C50 110 70 140 120 120S190 60 240 90 300 120 360 80 430 70 480 50 560 10 600 8V150H0Z" fill="url(#wf)"/>
+      <path class="ln" pathLength="1" d="M0 130C50 110 70 140 120 120S190 60 240 90 300 120 360 80 430 70 480 50 560 10 600 8" fill="none" stroke="url(#wl)" stroke-width="3" stroke-linecap="round"/></svg></div>
 </section>
 
-<section class="rv" id="projects">
+<section id="projects">
   <h2>Projects</h2>
-  <div class="grid" id="projectGrid"></div>
-</section>
-
-<section class="rv" id="learning">
-  <h2>Education &amp; Experience</h2>
-  <div class="tl">
-    <div><b>BSc in Computer Science &amp; Engineering</b><span>Canadian University of Bangladesh · Ongoing</span></div>
-    <div><b>Diploma in Computer Science &amp; Engineering</b><span>Completed</span></div>
-    <div><b>Harvard CS50</b><span>In progress · self-paced</span></div>
-    <div><b>Executive, Sales</b><span>Betopia Group · customer communication, targets, reporting</span></div>
+  <p class="sub">Each one started as a problem in my own daily routine.</p>
+  <div class="proj">
+    <div class="tile"><b>Built to be used every day</b></div>
+    <a class="box card" href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener"><div class="ico">✓</div><h3>Habit Tracker</h3><p>Daily habits with automatic Google Drive backup through Apps Script.</p><div class="tags"><span>JavaScript</span><span>Apps Script</span></div><div class="go">↑</div></a>
+    <a class="box card" href="https://alaminchowdhury1122.github.io/Pomodoro/" target="_blank" rel="noopener"><div class="ico">◔</div><h3>Pomodoro Timer</h3><p>Installable focus timer that works offline on desktop and phone.</p><div class="tags"><span>PWA</span><span>CSS</span></div><div class="go">↑</div></a>
+    <a class="box card" href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener"><div class="ico">৳</div><h3>Union Data Tracker</h3><p>Monthly contribution tracker for a youth organisation, backed up to Google Sheets.</p><div class="tags"><span>PWA</span><span>Google Sheets</span></div><div class="go">↑</div></a>
+    <a class="box card" href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener"><div class="ico">⚽</div><h3>Match Reminder</h3><p>Python tool on Kubuntu that reminds me of upcoming football matches.</p><div class="tags"><span>Python</span><span>Linux</span></div><div class="go">↑</div></a>
+    <a class="box card wide" href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener"><div class="ico">▦</div><h3>My Pages Hub</h3><p>One page that lists all my GitHub Pages sites in a sidebar, with live preview and a wallpaper picker.</p><div class="tags"><span>JavaScript</span><span>UI</span></div><div class="go">↑</div></a>
   </div>
 </section>
 
-<section class="rv" id="contact">
-  <h2>Contact</h2>
-  <p>Open to junior developer, IT support and tech-adjacent roles.</p>
-  <div class="btns">
-    <a class="btn p" href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="mailto:YOUR_EMAIL@example.com">Email</a>
-    <a class="btn" href="https://www.linkedin.com/in/YOUR_LINKEDIN/" target="_blank" rel="noopener">LinkedIn</a>
+<section id="journey">
+  <h2>Education and work</h2>
+  <p class="sub">Learning while working full time.</p>
+  <div class="tl">
+    <div class="box"><b>BSc in Computer Science &amp; Engineering</b><span>Canadian University of Bangladesh · Ongoing</span></div>
+    <div class="box"><b>Diploma in Computer Science &amp; Engineering</b><span>Completed</span></div>
+    <div class="box"><b>Harvard CS50 and CS50P</b><span>In progress · self-paced</span></div>
+    <div class="box"><b>Executive, Sales</b><span>Betopia Group</span></div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">© <span id="yr"></span> Al Amin Chowdhury · Dhaka, Bangladesh</div></footer>
+<footer id="contact">
+  <div class="banner"><div class="wrap"><h2>Let’s build something useful.</h2><a class="btn" style="background:#000" href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener">Open my GitHub</a></div></div>
+  <div class="wrap cols">
+    <div><h4>Explore</h4><a href="#progress">Progress <span>→</span></a><a href="#projects">Projects <span>→</span></a><a href="#journey">Education <span>→</span></a></div>
+    <div class="mid"><div class="logo"><i>A</i>Al Amin Chowdhury</div>CSE student and builder from Dhaka, Bangladesh. Python, Linux, and the road to AI engineering.<div class="soc"><a href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener">GitHub</a></div></div>
+    <div><h4>Projects</h4><a href="https://alaminchowdhury1122.github.io/Pomodoro/" target="_blank" rel="noopener">Pomodoro Timer <span>→</span></a><a href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener">My Pages Hub <span>→</span></a></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Al Amin Chowdhury · Dhaka, Bangladesh</div>
+</footer>
 
 <script>
-// Edit this list to add/remove projects.
-var projects = [
-  {name:"Habit Tracker", desc:"Daily habit tracking web app with automatic Google Drive backup through Apps Script.", tags:["JavaScript","Apps Script","GitHub Pages"], url:"https://alaminchowdhury1122.github.io/My_Pages/"},
-  {name:"Pomodoro Timer", desc:"Installable PWA focus timer with a custom tomato logo, works offline on desktop and phone.", tags:["PWA","JavaScript","CSS"], url:"https://alaminchowdhury1122.github.io/Pomodoro/"},
-  {name:"Union Data Tracker", desc:"Monthly contribution tracker for a community youth organisation, with Google Sheet backup.", tags:["PWA","Google Sheets","JavaScript"], url:"https://alaminchowdhury1122.github.io/My_Pages/"},
-  {name:"Football Match Reminder", desc:"Python tool on Kubuntu that reminds me of upcoming matches for the leagues I follow.", tags:["Python","Linux","Automation"], url:"https://github.com/alaminchowdhury1122"},
-  {name:"My Pages Hub", desc:"One page that lists all my GitHub Pages sites in a sidebar with live preview, home screen and wallpaper picker.", tags:["JavaScript","UI","GitHub Pages"], url:"https://alaminchowdhury1122.github.io/My_Pages/"}
-];
-var grid = document.getElementById("projectGrid");
-projects.forEach(function(p){
-  var c = document.createElement("div");
-  c.className = "card";
-  var h = document.createElement("h3"); h.textContent = p.name;
-  var d = document.createElement("p"); d.textContent = p.desc;
-  var ul = document.createElement("ul"); ul.className = "chips";
-  p.tags.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
-  var a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "View project →";
-  a.style.display = "inline-block"; a.style.marginTop = "12px";
-  c.append(h, d, ul, a);
-  grid.appendChild(c);
-});
-document.getElementById("yr").textContent = new Date().getFullYear();
-
-// ---------- animations ----------
-var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var accent = function(){ return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#4f46e5"; };
-
-// typing effect
-(function(){
-  var words = ["Python tools.","web apps & PWAs.","Linux automations.","things for AI/ML."];
-  var el = document.getElementById("typed"), w = 0, i = 0, del = false;
-  if (reduce) { el.textContent = words[0]; return; }
-  (function tick(){
-    var cur = words[w];
-    el.textContent = cur.slice(0, i);
-    if (!del && i === cur.length) { del = true; return setTimeout(tick, 1400); }
-    if (del && i === 0) { del = false; w = (w + 1) % words.length; }
-    i += del ? -1 : 1;
-    setTimeout(tick, del ? 35 : 80);
-  })();
-})();
-
-// scroll reveal + staggered cards
-var io = new IntersectionObserver(function(es){
-  es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-}, {threshold:.12});
-document.querySelectorAll(".rv").forEach(function(n){ io.observe(n); });
-document.querySelectorAll(".card").forEach(function(c,k){ c.classList.add("rv"); c.style.transitionDelay = (k % 4) * 90 + "ms"; io.observe(c); });
-
-// nav highlight
-var links = document.querySelectorAll("nav a");
-var so = new IntersectionObserver(function(es){
-  es.forEach(function(e){ if (e.isIntersecting) links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); }); });
-}, {rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section").forEach(function(s){ so.observe(s); });
-
-if (!reduce) {
-  // particle network that reacts to the mouse
-  var cv = document.getElementById("bg"), cx = cv.getContext("2d"), W, H, pts = [], mx = -999, my = -999;
-  function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; var n = Math.min(90, Math.floor(W * H / 16000)); pts = []; for (var i = 0; i < n; i++) pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.5, vy:(Math.random()-.5)*.5}); }
-  size(); addEventListener("resize", size);
-  (function draw(){
-    cx.clearRect(0,0,W,H); var col = accent();
-    pts.forEach(function(p,i){
-      var dx = p.x - mx, dy = p.y - my, d = Math.sqrt(dx*dx + dy*dy);
-      if (d < 140 && d > 0) { p.x += dx / d * 1.6; p.y += dy / d * 1.6; }
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
-      cx.globalAlpha = .55; cx.fillStyle = col; cx.beginPath(); cx.arc(p.x, p.y, 2, 0, 6.283); cx.fill();
-      for (var j = i + 1; j < pts.length; j++) {
-        var q = pts[j], a = p.x - q.x, b = p.y - q.y, dd = Math.sqrt(a*a + b*b);
-        if (dd < 120) { cx.globalAlpha = (1 - dd / 120) * .3; cx.strokeStyle = col; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke(); }
-      }
-      if (d < 160) { cx.globalAlpha = (1 - d / 160) * .6; cx.strokeStyle = col; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(mx, my); cx.stroke(); }
-    });
-    requestAnimationFrame(draw);
-  })();
-
-  // cursor glow + dot (smooth follow)
-  var glow = document.getElementById("glow"), dot = document.getElementById("dot"), gx = 0, gy = 0;
-  addEventListener("mousemove", function(e){ mx = e.clientX; my = e.clientY; dot.style.transform = "translate(" + mx + "px," + my + "px)"; });
-  (function follow(){ gx += (mx - gx) * .08; gy += (my - gy) * .08; glow.style.transform = "translate(" + gx + "px," + gy + "px)"; requestAnimationFrame(follow); })();
-  document.addEventListener("mouseover", function(e){ dot.classList.toggle("big", !!e.target.closest("a,.btn,.card,.chips li")); });
-
-  // 3D tilt on cards
-  document.addEventListener("mousemove", function(e){
-    var c = e.target.closest && e.target.closest(".card"); if (!c) return;
-    var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    c.style.transform = "perspective(700px) rotateX(" + (-y * 10) + "deg) rotateY(" + (x * 10) + "deg) translateY(-4px)";
-  });
-  document.addEventListener("mouseout", function(e){ var c = e.target.closest && e.target.closest(".card"); if (c) c.style.transform = ""; });
-
-  // magnetic buttons
-  document.querySelectorAll(".btn").forEach(function(b){
-    b.addEventListener("mousemove", function(e){ var r = b.getBoundingClientRect(); b.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * .25 + "px," + (e.clientY - r.top - r.height / 2) * .35 + "px)"; });
-    b.addEventListener("mouseleave", function(){ b.style.transform = ""; });
-  });
-
-  // click: ring + spark burst (+ ripple on buttons)
-  document.addEventListener("click", function(e){
-    var col = accent(), ring = document.createElement("div");
-    ring.className = "ring"; ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px"; document.body.appendChild(ring);
-    setTimeout(function(){ ring.remove(); }, 700);
-    var colors = [col, "#ec4899", "#22d3ee", "#facc15"];
-    for (var i = 0; i < 14; i++) {
-      var s = document.createElement("div"), ang = Math.PI * 2 * i / 14, dist = 50 + Math.random() * 60;
-      s.className = "spark"; s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px"; s.style.background = colors[i % 4];
-      document.body.appendChild(s);
-      s.animate([{transform:"translate(0,0) scale(1)", opacity:1}, {transform:"translate(" + Math.cos(ang) * dist + "px," + Math.sin(ang) * dist + "px) scale(0)", opacity:0}], {duration:600 + Math.random() * 300, easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish = (function(n){ return function(){ n.remove(); }; })(s);
-    }
-    var b = e.target.closest(".btn");
-    if (b) { var r = b.getBoundingClientRect(), sz = Math.max(r.width, r.height), rp = document.createElement("span"); rp.className = "rip"; rp.style.cssText = "width:" + sz + "px;height:" + sz + "px;left:" + (e.clientX - r.left - sz / 2) + "px;top:" + (e.clientY - r.top - sz / 2) + "px"; b.appendChild(rp); setTimeout(function(){ rp.remove(); }, 600); }
-  });
-}
-
+document.getElementById("yr").textContent=new Date().getFullYear();
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){var n=new Date(),end=new Date(n.getFullYear(),11,31),d=Math.max(0,Math.ceil((end-n)/864e5)+1);document.getElementById("days").textContent=d})();
+(function(){var w=["Python tools.","web apps and PWAs.","Linux automations.","things for AI and ML."],el=document.getElementById("typed"),k=0,i=0,del=false;
+if(reduce){el.textContent=w[0];return}
+(function t(){var c=w[k];el.textContent=c.slice(0,i);if(!del&&i===c.length){del=true;return setTimeout(t,1400)}if(del&&i===0){del=false;k=(k+1)%w.length}i+=del?-1:1;setTimeout(t,del?35:80)})()})();
+var done=false;
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;document.getElementById("garc").style.strokeDashoffset=251.3*(1-.6);document.getElementById("rarc").style.strokeDashoffset=402*(1-.6);var n=0,g=document.getElementById("gnum"),s=setInterval(function(){n+=2;if(n>=60){n=60;clearInterval(s)}g.textContent=n+"%"},30);o.disconnect()}})},{threshold:.3}).observe(document.getElementById("progress"));
+if(!reduce){var cv=document.getElementById("bg"),cx=cv.getContext("2d"),W,H,P=[],mx=-999,my=-999;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.min(70,Math.floor(W*H/20000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})}
+size();addEventListener("resize",size);addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY});
+(function draw(){cx.clearRect(0,0,W,H);P.forEach(function(p,i){var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<130&&d>0){p.x+=dx/d*1.4;p.y+=dy/d*1.4}p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.globalAlpha=.6;cx.fillStyle=i%2?"#ff5a1f":"#8b4dff";cx.beginPath();cx.arc(p.x,p.y,1.8,0,6.283);cx.fill();for(var j=i+1;j<P.length;j++){var q=P[j],a=p.x-q.x,b=p.y-q.y,dd=Math.sqrt(a*a+b*b);if(dd<120){cx.globalAlpha=(1-dd/120)*.25;cx.strokeStyle="#8b4dff";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});requestAnimationFrame(draw)})()}
 </script>
 </body>
 </html>
