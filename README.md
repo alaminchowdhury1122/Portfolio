@@ -7,9 +7,10 @@ A responsive personal portfolio showcasing my projects, skills, education, and p
 ## Features
 
 - Responsive layout for desktop and mobile
-- Animated hero text and background
-- Sections for skills, projects, education, and contact
-- CS50 progress visuals and a year-end countdown
+- Calm navy theme with cyan accents and a static hero
+- Project cards with interface previews and GitHub/live-demo links
+- Sections for skills, CS50 progress, education, and contact
+- Year-end countdown
 - Reduced-motion support and keyboard focus styles
 
 

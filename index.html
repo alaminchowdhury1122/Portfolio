@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Al Amin Chowdhury — Portfolio Theme Preview</title>
+<meta name="description" content="Al Amin Chowdhury's portfolio of practical web apps, Python projects, and AI/ML learning.">
+<title>Al Amin Chowdhury — Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#000;--card:#07060a;--text:#f4f2fa;--muted:#a39fb8;--or:#ff5a1f;--pu:#6a1fd8;--grad:linear-gradient(90deg,var(--or),var(--pu));--edge:linear-gradient(135deg,rgba(255,90,31,.7),rgba(106,31,216,.7) 60%,rgba(106,31,216,.15));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -94,10 +95,108 @@ footer{background:#000;padding-top:0}
 @media (max-width:820px){.links{display:none}.proj{grid-template-columns:1fr 1fr}.tile{grid-column:1/-1;grid-row:auto;min-height:220px}.cols{grid-template-columns:1fr}}
 @media (max-width:560px){.proj{grid-template-columns:1fr}.wide{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wave path.ln{stroke-dashoffset:0}.ch{opacity:1!important;transform:none!important}#bg{display:none}}
+/* Refined original theme */
+:root{--bg:#000;--card:#07060a;--text:#f4f2fa;--muted:#a39fb8;--or:#ff5a1f;--pu:#6a1fd8;--grad:linear-gradient(90deg,var(--or),var(--pu));--edge:#30283a}
+html{scroll-padding-top:84px}
+body{background:var(--bg);font-size:16px}
+#bg{display:none}
+nav .bar{background:rgba(14,12,20,.94);border-color:#2a2438;border-radius:999px}
+.logo i{background:conic-gradient(var(--or),var(--pu),var(--or));color:#fff}
+.links{gap:20px}
+.links a{position:relative;color:#c3bdd2;padding:8px 0;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--or);transform:scaleX(0);transition:transform .2s}
+.links a:hover,.links a:focus-visible{color:#fff}
+.links a:hover::after,.links a:focus-visible::after{transform:scaleX(1)}
+.links a:active{color:var(--or)}
+.cols a:hover{color:var(--or)}
+.btn{background:var(--grad);color:#fff;border-radius:999px;padding:11px 20px}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--or);color:var(--text)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{padding:104px 0 74px}
+header h1{max-width:780px;font-size:clamp(38px,6.6vw,68px);letter-spacing:-.035em;line-height:1.08}
+@keyframes rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+header h1{animation:rise-in .65s ease-out both}
+.lead{animation:rise-in .65s .1s ease-out both}
+header .row{animation:rise-in .65s .2s ease-out both}
+.type{display:none}
+.lead{max-width:590px;margin:22px 0 28px;color:var(--muted)}
+section{padding:58px 0}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em}
+.sub{margin-bottom:26px}
+.box{border:1px solid #30283a;border-radius:14px;background:var(--card);padding:24px;box-shadow:none}
+.box::before{display:none}
+.three{gap:16px}
+.box h3{font-size:19px}
+.box p{font-size:15px}
+.ico{border-color:#3a2f55;border-radius:10px;background:linear-gradient(135deg,rgba(255,90,31,.14),rgba(106,31,216,.16));color:var(--text)}
+.tags{gap:7px;margin:13px 0 0}
+.tags span{border-color:#33294d;border-radius:6px;color:#d9d3ee;padding:3px 9px}
+.sk .tags span:hover{border-color:var(--or);transform:none}
+.vis{height:auto;min-height:0;display:block;padding:18px 0 0}
+.orbit,.gauge,.ring,.wave,.mini{display:none}
+.progress-track{height:7px;margin-top:16px;border-radius:8px;background:#25202f;overflow:hidden}
+.progress-track span{display:block;height:100%;border-radius:inherit;background:var(--grad)}
+.stat{font-size:28px;font-weight:600;line-height:1.2;color:var(--text)}
+.cap{margin-top:5px}
+.proj{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:20px}
+.tile{display:none}
+.project-card{min-height:0;padding:0;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease,border-color .2s,box-shadow .2s}
+.project-card.is-visible{opacity:1;transform:translateY(0)}
+.project-card.is-visible:hover{transform:translateY(-4px);border-color:rgba(255,90,31,.55);box-shadow:0 10px 24px rgba(106,31,216,.12)}
+.project-preview{height:220px;padding:20px;background:#0a080e;border-bottom:1px solid #30283a;overflow:hidden}
+.preview-window{height:100%;border:1px solid #3a2f55;border-radius:9px;background:#100d16;overflow:hidden}
+.preview-bar{height:27px;padding:0 10px;display:flex;align-items:center;gap:5px;background:#1a1520;border-bottom:1px solid #33294d}
+.preview-bar i{width:6px;height:6px;border-radius:50%;background:#526176}
+.preview-bar span{margin-left:7px;color:#a39fb8;font-size:9px}
+.preview-content{padding:14px;color:#f4f2fa;font-size:10px}
+.preview-title{font-size:13px;font-weight:600}
+.preview-muted{color:#a39fb8}
+.habit-list{display:grid;gap:7px;margin-top:12px}
+.habit-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid #33294d;border-radius:5px}
+.check{width:12px;height:12px;border:1px solid var(--or);border-radius:3px;background:var(--or)}
+.check.empty{background:transparent;border-color:#6b6178}
+.timer-content{text-align:center;padding-top:18px}
+.timer-display{font-size:37px;line-height:1.2;font-variant-numeric:tabular-nums}
+.timer-line{height:4px;margin:12px 24px;background:linear-gradient(90deg,var(--or) 68%,#33294d 68%);border-radius:9px}
+.preview-button{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:4px;background:var(--grad);color:#fff;font-size:9px;font-weight:600}
+.table-preview{width:100%;margin-top:12px;border-collapse:collapse;font-size:9px}
+.table-preview td{padding:6px 5px;border-bottom:1px solid #33294d}
+.table-preview td:last-child{text-align:right;color:var(--or)}
+.terminal{padding:13px;color:#d9d3ee;font:10px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}
+.terminal .prompt{color:var(--or)}
+.prediction{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:14px;padding:14px;border:1px solid #33294d;border-radius:7px;text-align:center}
+.prediction strong{font-size:12px}
+.prediction b{color:var(--or);font-size:20px}
+.hub-preview{display:grid;grid-template-columns:58px 1fr;height:100%}
+.hub-side{padding:9px 6px;background:#1a1520;border-right:1px solid #33294d}
+.hub-side i{display:block;height:5px;margin:8px 0;border-radius:3px;background:#51465f}
+.hub-main{padding:12px}
+.hub-cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.hub-cards i{height:52px;border:1px solid #3a2f55;border-radius:5px;background:linear-gradient(145deg,#211729,#100d16)}
+.project-info{padding:20px 22px 22px}
+.project-info h3{margin:0 0 7px}
+.project-info p{min-height:48px}
+.project-links{display:flex;gap:16px;margin-top:18px}
+.project-links a{font-size:14px;font-weight:500;color:var(--or)}
+.project-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.quote,.pop{animation:none}
+.quote{font-size:clamp(24px,3vw,34px);margin-top:36px}
+.ch{display:inline}
+.banner{background:linear-gradient(110deg,#6a1fd8,#a1126b 50%,#d2260e);padding:48px 0}
+.banner h2{margin-bottom:20px}
+.banner .btn{background:var(--grad)!important;color:#fff}
+footer{background:var(--bg)}
+.cols{gap:32px}
+.soc a{border-color:var(--or)}
+.copy{background:linear-gradient(90deg,transparent,#3a0f86,transparent);color:#dcd6f2}
+@media (max-width:820px){.proj{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.mid{text-align:left}.mid .logo,.soc{justify-content:flex-start}}
+@media (max-width:560px){header{padding:76px 0 52px}.proj{grid-template-columns:1fr}.project-preview{height:200px}.project-info p{min-height:0}.cols{padding:42px 0 30px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.project-card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
 <nav><div class="wrap"><div class="bar">
   <a class="logo" href="#top" aria-label="Home"><i>A</i></a>
   <div class="links"><a href="#about">How I think</a><a href="#progress">Skills</a><a href="#projects">Projects</a><a href="#journey">Education</a></div>
@@ -106,10 +205,9 @@ footer{background:#000;padding-top:0}
 
 <main class="wrap" id="top">
 <header>
-  <h1 class="pop">Hi, I’m <span class="g">Al Amin Chowdhury</span>, an AI and ML developer solving real-world problems.</h1>
-  <p class="type">I build <span id="typed"></span><i></i></p>
-  <p class="lead">I’m a CSE student at Canadian University of Bangladesh, balancing full-time work with daily Python and AI/ML practice. I love Linux, build web apps and PWAs, and ship real projects on my way to becoming an AI/ML engineer.</p>
-  <div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">✉ Contact me</a></div>
+  <h1>Building useful <span class="g">web apps</span> and practical Python projects.</h1>
+  <p class="lead">I’m Al Amin Chowdhury, a CSE student exploring AI and machine learning through hands-on projects. I build tools that make everyday tasks a little easier.</p>
+  <div class="row"><a class="btn" href="#projects">View Projects</a><a class="btn ghost" href="#contact">Contact</a></div>
 </header>
 
 <section id="about">
@@ -130,35 +228,44 @@ footer{background:#000;padding-top:0}
     <div class="box"><h3>Tools</h3><div class="tags"><span>Linux (Kubuntu)</span><span>Git &amp; GitHub</span><span>GitHub Pages</span><span>Apps Script</span><span>PWA</span></div></div>
     <div class="box"><h3>Learning now</h3><div class="tags"><span>AI &amp; ML</span><span>NumPy</span><span>pandas</span><span>scikit-learn</span><span>PyTorch</span></div></div>
   </div>
-  <h2 style="margin-top:60px">CS50 progress</h2>
+  <h2 style="margin-top:52px">CS50 progress</h2>
   <p class="sub">I track my CS50 progress here. These numbers come from my own course timer.</p>
   <div class="three">
-    <div class="box"><h3>CS50 videos watched</h3><p>9 h 35 min of 15 h 57 min</p>
-      <div class="vis"><div class="orbit"></div>
-        <div class="gauge"><svg viewBox="0 0 200 110"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#6a1fd8"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#25202f" stroke-width="14" stroke-linecap="round"/><path id="garc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" style="transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1)"/></svg><div class="num" id="gnum">0%</div></div>
-      </div></div>
-    <div class="box"><h3>Time left in the course</h3><p>The goal: finish the videos this month</p>
-      <div class="vis"><div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#25202f" stroke-width="12"/><circle id="rarc" cx="75" cy="75" r="64" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402" style="transition:stroke-dashoffset 2s .3s cubic-bezier(.2,.8,.2,1)"/></svg><div><div class="num">6h 22m</div><div class="cap">left to watch</div></div></div></div></div>
-    <div class="box"><h3>Days left this year</h3><p>About 15 minutes of video per day</p>
-      <div class="vis"><div style="text-align:center"><div class="num" style="font-size:64px" id="days">25</div><div class="cap">days until 31 December</div></div></div></div>
+    <div class="box"><h3>CS50 videos watched</h3><p>9 h 35 min of 15 h 57 min</p><div class="progress-track" role="progressbar" aria-label="CS50 videos watched" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span style="width:60%"></span></div><div class="cap">60% complete</div></div>
+    <div class="box"><h3>Time left in the course</h3><p>The goal: finish the videos this month</p><div class="vis"><div class="stat">6h 22m</div><div class="cap">left to watch</div></div></div>
+    <div class="box"><h3>Days left this year</h3><p>About 15 minutes of video per day</p><div class="vis"><div class="stat" id="days">25</div><div class="cap">days until 31 December</div></div></div>
   </div>
-  <div class="box" style="margin-top:20px"><h3>Learning curve</h3><p>Python, Linux, web apps, and next: NumPy and pandas</p>
-    <svg class="wave" viewBox="0 0 600 150"><defs><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient><linearGradient id="wl" x1="0" x2="1"><stop offset="0" stop-color="#6a1fd8"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs>
-      <path d="M0 130C50 110 70 140 120 120S190 60 240 90 300 120 360 80 430 70 480 50 560 10 600 8V150H0Z" fill="url(#wf)"/>
-      <path class="ln" pathLength="1" d="M0 130C50 110 70 140 120 120S190 60 240 90 300 120 360 80 430 70 480 50 560 10 600 8" fill="none" stroke="url(#wl)" stroke-width="3" stroke-linecap="round"/><circle r="7" fill="#fff" stroke="#ff5a1f" stroke-width="3"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1" path="M0 130C50 110 70 140 120 120S190 60 240 90 300 120 360 80 430 70 480 50 560 10 600 8"/></circle></svg></div>
+  <div class="box" style="margin-top:16px"><h3>Learning now</h3><p>Python, Linux, web apps, and next: NumPy and pandas</p></div>
 </section>
 
 <section id="projects">
   <h2>Projects</h2>
   <p class="sub">Each one started as a problem in my own daily routine.</p>
   <div class="proj">
-    <div class="tile"><b>Built to be used every day</b></div>
-    <a class="box card" href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener"><div class="ico">✓</div><h3>Habit Tracker</h3><p>Daily habits with automatic Google Drive backup through Apps Script.</p><div class="tags"><span>JavaScript</span><span>Apps Script</span></div><div class="go">↑</div></a>
-    <a class="box card" href="https://alaminchowdhury1122.github.io/Pomodoro/" target="_blank" rel="noopener"><div class="ico">◔</div><h3>Pomodoro Timer</h3><p>Installable focus timer that works offline on desktop and phone.</p><div class="tags"><span>PWA</span><span>CSS</span></div><div class="go">↑</div></a>
-    <a class="box card" href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener"><div class="ico">৳</div><h3>Union Data Tracker</h3><p>Monthly contribution tracker for a youth organisation, backed up to Google Sheets.</p><div class="tags"><span>PWA</span><span>Google Sheets</span></div><div class="go">↑</div></a>
-    <a class="box card" href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener"><div class="ico">⚽</div><h3>Match Reminder</h3><p>Python tool on Kubuntu that reminds me of upcoming football matches.</p><div class="tags"><span>Python</span><span>Linux</span></div><div class="go">↑</div></a>
-    <a class="box card" href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener"><div class="ico">◎</div><h3>Football Match Predictor</h3><p>Python project that predicts football match results.</p><div class="tags"><span>Python</span><span>Football</span></div><div class="go">↑</div></a>
-    <a class="box card wide" href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener"><div class="ico">▦</div><h3>My Pages Hub</h3><p>My command center: every GitHub Pages site in one sidebar, with live preview, a home screen, and a wallpaper picker.</p><div class="mini"><i></i><i></i><i></i><i></i></div><div class="tags" style="margin-top:0"><span>JavaScript</span><span>UI</span></div><div class="go">↑</div></a>
+    <article class="box project-card">
+      <div class="project-preview" aria-hidden="true"><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>daily habits</span></div><div class="preview-content"><div class="preview-title">Today’s habits</div><div class="preview-muted">A little progress, every day.</div><div class="habit-list"><div class="habit-row"><span class="check"></span>Read for 20 minutes</div><div class="habit-row"><span class="check"></span>Practice Python</div><div class="habit-row"><span class="check empty"></span>Go for a walk</div></div></div></div></div>
+      <div class="project-info"><h3>Habit Tracker</h3><p>Daily habits with automatic Google Drive backup through Apps Script.</p><div class="tags"><span>JavaScript</span><span>Apps Script</span></div><div class="project-links"><a href="https://github.com/alaminchowdhury1122/Daily_Habit_Tracker" target="_blank" rel="noopener">GitHub ↗</a><a href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener">Live demo ↗</a></div></div>
+    </article>
+    <article class="box project-card">
+      <div class="project-preview" aria-hidden="true"><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>focus timer</span></div><div class="preview-content timer-content"><div class="preview-muted">FOCUS SESSION</div><div class="timer-display">24:38</div><div class="timer-line"></div><span class="preview-button">Pause</span></div></div></div>
+      <div class="project-info"><h3>Pomodoro Timer</h3><p>Installable focus timer that works offline on desktop and phone.</p><div class="tags"><span>PWA</span><span>CSS</span></div><div class="project-links"><a href="https://github.com/alaminchowdhury1122/Pomodoro" target="_blank" rel="noopener">GitHub ↗</a><a href="https://alaminchowdhury1122.github.io/Pomodoro/" target="_blank" rel="noopener">Live demo ↗</a></div></div>
+    </article>
+    <article class="box project-card">
+      <div class="project-preview" aria-hidden="true"><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>union data</span></div><div class="preview-content"><div class="preview-title">Monthly contributions</div><div class="preview-muted">Community overview</div><table class="table-preview"><tr><td>January</td><td>৳ 12,500</td></tr><tr><td>February</td><td>৳ 9,800</td></tr><tr><td>March</td><td>৳ 14,200</td></tr></table></div></div></div>
+      <div class="project-info"><h3>Union Data Tracker</h3><p>Monthly contribution tracker for a youth organisation, backed up to Google Sheets.</p><div class="tags"><span>PWA</span><span>Google Sheets</span></div><div class="project-links"><a href="https://github.com/alaminchowdhury1122/Union_Data" target="_blank" rel="noopener">GitHub ↗</a><a href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener">Live demo ↗</a></div></div>
+    </article>
+    <article class="box project-card">
+      <div class="project-preview" aria-hidden="true"><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>match reminder</span></div><div class="terminal"><div><span class="prompt">alamin@kubuntu</span>:~$ matches --upcoming</div><div>Today · 20:00</div><div>Premier League · Arsenal vs Chelsea</div><div>Reminder set for 19:45</div><div><span class="prompt">alamin@kubuntu</span>:~$ <span class="prompt">_</span></div></div></div></div>
+      <div class="project-info"><h3>Match Reminder</h3><p>Python tool on Kubuntu that reminds me of upcoming football matches.</p><div class="tags"><span>Python</span><span>Linux</span></div><div class="project-links"><a href="https://github.com/alaminchowdhury1122?tab=repositories" target="_blank" rel="noopener">GitHub profile ↗</a></div></div>
+    </article>
+    <article class="box project-card">
+      <div class="project-preview" aria-hidden="true"><div class="preview-window"><div class="preview-bar"><i></i><i></i><i></i><span>match predictor</span></div><div class="preview-content"><div class="preview-title">Match prediction</div><div class="prediction"><strong>Arsenal</strong><b>62%</b><strong>Chelsea</strong></div><div class="preview-muted" style="text-align:center;margin-top:10px">Predicted home win</div></div></div></div>
+      <div class="project-info"><h3>Football Match Predictor</h3><p>Python project that predicts football match results.</p><div class="tags"><span>Python</span><span>Football</span></div><div class="project-links"><a href="https://github.com/alaminchowdhury1122?tab=repositories" target="_blank" rel="noopener">GitHub profile ↗</a></div></div>
+    </article>
+    <article class="box project-card">
+      <div class="project-preview" aria-hidden="true"><div class="preview-window hub-preview"><div class="hub-side"><i></i><i></i><i></i><i></i></div><div class="hub-main"><div class="preview-title">My Pages</div><div class="preview-muted">Your projects, in one place.</div><div class="hub-cards"><i></i><i></i><i></i><i></i></div></div></div></div>
+      <div class="project-info"><h3>My Pages Hub</h3><p>A command center for my GitHub Pages sites, with live preview, a home screen, and wallpaper picker.</p><div class="tags"><span>JavaScript</span><span>UI</span></div><div class="project-links"><a href="https://github.com/alaminchowdhury1122?tab=repositories" target="_blank" rel="noopener">GitHub profile ↗</a><a href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener">Live demo ↗</a></div></div>
+    </article>
   </div>
 </section>
 
@@ -179,29 +286,22 @@ footer{background:#000;padding-top:0}
   <div class="banner"><div class="wrap"><h2 class="pop">Let’s build something useful together.</h2><a class="btn" style="background:#000" href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener">Open my GitHub</a></div></div>
   <div class="wrap cols">
     <div><h4>Explore</h4><a href="#progress">Skills <span>→</span></a><a href="#projects">Projects <span>→</span></a><a href="#journey">Education <span>→</span></a></div>
-    <div class="mid"><div class="logo"><i>A</i>Al Amin Chowdhury</div>AI and ML developer in the making. I love creating, exploring, and solving real problems.<div class="soc"><a href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener">GitHub</a><a href="mailto:example@email.com">Email</a><a href="https://www.linkedin.com/in/example" target="_blank" rel="noopener">LinkedIn</a></div></div>
-    <div><h4>Projects</h4><a href="https://alaminchowdhury1122.github.io/Pomodoro/" target="_blank" rel="noopener">Pomodoro Timer <span>→</span></a><a href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener">My Pages Hub <span>→</span></a><a href="mailto:example@email.com">example@email.com <span>→</span></a></div>
+    <div class="mid"><div class="logo"><i>A</i>Al Amin Chowdhury</div>AI and ML developer in the making. I love creating, exploring, and solving real problems.<div class="soc"><a href="https://github.com/alaminchowdhury1122" target="_blank" rel="noopener">GitHub</a></div></div>
+    <div><h4>Projects</h4><a href="https://alaminchowdhury1122.github.io/Pomodoro/" target="_blank" rel="noopener">Pomodoro Timer <span>→</span></a><a href="https://alaminchowdhury1122.github.io/My_Pages/" target="_blank" rel="noopener">My Pages Hub <span>→</span></a><a href="https://github.com/alaminchowdhury1122/Union_Data" target="_blank" rel="noopener">Union Data <span>→</span></a></div>
   </div>
   <div class="copy">© <span id="yr"></span> Al Amin Chowdhury</div>
 </footer>
 
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
-var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-(function(){var n=new Date(),end=new Date(n.getFullYear(),11,31),d=Math.max(0,Math.ceil((end-n)/864e5)+1);document.getElementById("days").textContent=d})();
-(function(){var w=["AI and ML projects.","web apps and PWAs.","Linux customizations.","Python solutions."],el=document.getElementById("typed"),k=0,i=0,del=false;
-if(reduce){el.textContent=w[0];return}
-(function t(){var c=w[k];el.textContent=c.slice(0,i);if(!del&&i===c.length){del=true;return setTimeout(t,1400)}if(del&&i===0){del=false;k=(k+1)%w.length}i+=del?-1:1;setTimeout(t,del?35:80)})()})();
-function pop(el){var tot=0,n=0;(function c(x){x.childNodes.forEach(function(k){k.nodeType===3?tot+=k.textContent.replace(/\s/g,"").length:c(k)})})(el);
-(function wrap(x,g){Array.prototype.slice.call(x.childNodes).forEach(function(k){if(k.nodeType===3){var f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(" "));return}var w=document.createElement("span");w.className="w";t.split("").forEach(function(ch){var s=document.createElement("span");s.className="ch";s.textContent=ch;s.style.animationDelay=n*28+"ms";if(g){var q=n/Math.max(1,tot-1);s.style.color="rgb("+Math.round(255-149*q)+","+Math.round(90-59*q)+","+Math.round(31+185*q)+")"}n++;w.appendChild(s)});f.appendChild(w)});k.parentNode.replaceChild(f,k)}else wrap(k,g||k.classList.contains("g"))})})(el)}
-var pio=new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.4});
-document.querySelectorAll(".pop").forEach(function(e){pop(e);pio.observe(e)});
-var done=false;
-new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;document.getElementById("garc").style.strokeDashoffset=251.3*(1-.6);document.getElementById("rarc").style.strokeDashoffset=402*(1-.6);var n=0,g=document.getElementById("gnum"),s=setInterval(function(){n+=2;if(n>=60){n=60;clearInterval(s)}g.textContent=n+"%"},30);o.disconnect()}})},{threshold:.3}).observe(document.getElementById("garc"));
-if(!reduce){var cv=document.getElementById("bg"),cx=cv.getContext("2d"),W,H,P=[],mx=-999,my=-999;
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.min(70,Math.floor(W*H/20000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})}
-size();addEventListener("resize",size);addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY});
-(function draw(){cx.clearRect(0,0,W,H);P.forEach(function(p,i){var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<130&&d>0){p.x+=dx/d*1.4;p.y+=dy/d*1.4}p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.globalAlpha=.6;cx.fillStyle=i%2?"#ff5a1f":"#8b4dff";cx.beginPath();cx.arc(p.x,p.y,1.8,0,6.283);cx.fill();for(var j=i+1;j<P.length;j++){var q=P[j],a=p.x-q.x,b=p.y-q.y,dd=Math.sqrt(a*a+b*b);if(dd<120){cx.globalAlpha=(1-dd/120)*.25;cx.strokeStyle="#8b4dff";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});requestAnimationFrame(draw)})()}
+(function(){var now=new Date(),end=new Date(now.getFullYear(),11,31),days=Math.max(0,Math.ceil((end-now)/864e5)+1);document.getElementById("days").textContent=days})();
+var cards=document.querySelectorAll(".project-card");
+if("IntersectionObserver" in window){
+  var observer=new IntersectionObserver(function(entries,instance){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");instance.unobserve(entry.target)}})},{threshold:.12});
+  cards.forEach(function(card){observer.observe(card)});
+}else{
+  cards.forEach(function(card){card.classList.add("is-visible")});
+}
 </script>
 </body>
 </html>
