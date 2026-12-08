@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Al Amin Chowdhury — Portfolio Theme Preview</title>
+<title>Al Amin Chowdhury — AI &amp; ML Developer Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Al Amin Chowdhury, a CSE student and aspiring AI and ML developer. Black page with orange and purple gradients, animated skill gauges, project cards for a habit tracker, Pomodoro timer and football predictor, an education section and a contact form. Looks like a modern developer or data science portfolio template.">
+<meta name="description" content="Al Amin Chowdhury: CSE student and aspiring AI and ML developer. Projects, skills and contact.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Al Amin Chowdhury — AI &amp; ML Developer Portfolio">
+<meta property="og:description" content="Projects, skills and contact of an aspiring AI and ML developer.">
+<!-- FILL: add <meta property="og:image" content="https://YOUR-SITE/preview.png"> for link previews -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔥%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#000;--card:#07060a;--text:#f4f2fa;--muted:#a39fb8;--or:#ff5a1f;--pu:#6a1fd8;--grad:linear-gradient(90deg,var(--or),var(--pu));--edge:linear-gradient(135deg,rgba(255,90,31,.7),rgba(106,31,216,.7) 60%,rgba(106,31,216,.15));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -116,6 +124,7 @@ footer{background:#000;padding-top:0}
 .sk.in .box:nth-child(2){animation-delay:.2s}.sk.in .box:nth-child(3){animation-delay:.4s}
 @keyframes fall{0%{opacity:0;transform:translateY(-520px) rotate(-4deg)}55%{opacity:1;transform:translateY(22px) rotate(1deg)}78%{transform:translateY(-9px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sk .box{opacity:1;transform:none}}
+#pbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:20;box-shadow:0 0 10px var(--or)}
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;animation:introOut .7s 1.5s forwards}
 .ib{text-align:center}.ib i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:conic-gradient(var(--or),var(--pu),var(--or));font-style:normal;font-size:28px;animation:spin 1.6s linear infinite}
 .ib span{font-weight:600;font-size:20px}.ib em{display:block;width:180px;height:3px;margin:16px auto 0;background:#25202f;border-radius:3px;overflow:hidden;position:relative}
@@ -149,7 +158,7 @@ footer{background:#000;padding-top:0}
 </style>
 </head>
 <body>
-<div id="intro"><div class="ib"><i>A</i><span>Al Amin Chowdhury</span><em></em></div></div>
+<div id="pbar"></div><div id="intro"><div class="ib"><i>A</i><span>Al Amin Chowdhury</span><em></em></div></div>
 <canvas id="bg"></canvas>
 <nav><div class="wrap"><div class="bar">
   <a class="logo" href="#top" aria-label="Home"><i>A</i></a>
@@ -234,6 +243,7 @@ try{t=localStorage.getItem("theme")||"dark"}catch(e){}set(t);
 b.addEventListener("click",function(){t=t==="light"?"dark":"light";set(t);try{localStorage.setItem("theme",t)}catch(e){}})})();
 var lk=document.querySelector(".links");document.getElementById("bg2").addEventListener("click",function(){lk.classList.toggle("open")});lk.addEventListener("click",function(e){if(e.target.tagName==="A")lk.classList.remove("open")});
 document.getElementById("cs").addEventListener("click",function(){var n=document.getElementById("cn").value.trim(),m=document.getElementById("cm").value.trim();location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Hello from "+(n||"your portfolio"))+"&body="+encodeURIComponent(m)});
+addEventListener("scroll",function(){var d=document.documentElement,m=d.scrollHeight-innerHeight;document.getElementById("pbar").style.width=(m>0?scrollY/m*100:0)+"%"},{passive:true});
 document.getElementById("yr").textContent=new Date().getFullYear();
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -249,8 +259,8 @@ document.querySelectorAll(".fx").forEach(function(c){c.addEventListener("pointer
 var skEl=document.querySelector(".sk");new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){skEl.classList.add("in");o.disconnect()}})},{threshold:.2}).observe(skEl);
 function fill(a,nid,pct,loop){var arc=document.getElementById(a),num=document.getElementById(nid),L=251.3;function run(){arc.style.transition="none";arc.style.strokeDashoffset=L;num.textContent=loop?"\u2191 0%":"0%";void arc.getBoundingClientRect();arc.style.transition="stroke-dashoffset 2.4s cubic-bezier(.2,.8,.2,1)";arc.style.strokeDashoffset=L*(1-pct/100);var n=0,s=setInterval(function(){n++;if(n>=pct){n=pct;clearInterval(s);if(loop)setTimeout(run,1800)}num.textContent=(loop?"\u2191 ":"")+n+"%"},2400/pct)}run()}
 new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;fill("g1","n1",70);fill("g2","n2",80);fill("g3","n3",20,true);o.disconnect()}})},{threshold:.3}).observe(document.getElementById("g1"));
-if(!reduce){var cv=document.getElementById("bg"),cx=cv.getContext("2d"),W,H,P=[],O=[],mx=-999,my=-999,sx=0,sy=0,lm=-9999,en=0;
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.min(80,Math.floor(W*H/14000)),i;P=[];for(i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.4+Math.random()*1.8});O=[];for(i=0;i<5;i++)O.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,r:180+Math.random()*160,c:i%2?"255,90,31":"139,77,255"})}
+if(!reduce){var lite=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||matchMedia("(pointer:coarse)").matches;var cv=document.getElementById("bg"),cx=cv.getContext("2d"),W,H,P=[],O=[],mx=-999,my=-999,sx=0,sy=0,lm=-9999,en=0;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.min(lite?35:80,Math.floor(W*H/(lite?26000:14000))),i;P=[];for(i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.4+Math.random()*1.8});O=[];for(i=0;i<(lite?2:5);i++)O.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,r:180+Math.random()*160,c:i%2?"255,90,31":"139,77,255"})}
 size();addEventListener("resize",size);addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;lm=performance.now()});
 (function draw(){var t=performance.now();en+=((t-lm<900?1:0)-en)*.06;var sf=.08+.92*en;cx.globalCompositeOperation="source-over";cx.clearRect(0,0,W,H);sx+=(mx-sx)*.12;sy+=(my-sy)*.12;
 O.forEach(function(o){o.x+=o.vx*sf;o.y+=o.vy*sf;if(o.x<-o.r||o.x>W+o.r)o.vx*=-1;if(o.y<-o.r||o.y>H+o.r)o.vy*=-1;var g=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);g.addColorStop(0,"rgba("+o.c+",.12)");g.addColorStop(1,"rgba("+o.c+",0)");cx.fillStyle=g;cx.beginPath();cx.arc(o.x,o.y,o.r,0,6.283);cx.fill()});
